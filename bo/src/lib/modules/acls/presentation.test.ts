@@ -11,7 +11,7 @@ describe('BO ACLs', () => {
     expect(aclCopy('fr').title).toBe('ACL');
     expect(aclCopy('en').title).toBe('ACLs');
     expect(aclCopy('es-ES').title).toBe('ACLs');
-    expect(aclCopy('de-DE').title).toBe('ACL');
+    expect(aclCopy('de-DE').title).toBe('ACLs');
     const rows: BoAclPermission[] = [
       { code: 'admins.list', resource: 'admins', action: 'list', label: 'Liste administrateurs', default_label: 'Liste administrateurs', technical: false },
       { code: 'roles.assign:ROLE_ADMIN', resource: 'roles', action: 'assign:ROLE_ADMIN', label: 'Attribution', default_label: 'Attribution', technical: true }

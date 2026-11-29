@@ -175,3 +175,4 @@ Les écrans du module lisent le nom public via `getProjectBrand()` du BO et affi
 ## English interface fallback (2026-11-29)
 
 Native French and English copy follows the requested normalized language, with English for unsupported locales. Module-owned dictionary keys and generated project overrides keep their existing priority. No account preference, API error code, permission or database value changes. Local CT is required.
+The unsupported-locale regression assertions now expect English rather than the historical French fallback.
