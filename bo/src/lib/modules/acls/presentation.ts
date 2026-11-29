@@ -67,7 +67,7 @@ const copy = {
 };
 export type AclCopy = typeof copy.fr;
 export function aclCopy(language: string | null): AclCopy {
-  const base = language?.toLowerCase().split('-')[0] === 'en' ? copy.en : copy.fr;
+  const base = language?.trim().toLowerCase().replace(/_/g, '-').split('-')[0] === 'fr' ? copy.fr : copy.en;
   return Object.fromEntries(Object.entries(base).map(([key, value]) => [
     key, generatedTranslation(language, 'bo.acls.' + key) ?? value
   ])) as AclCopy;
