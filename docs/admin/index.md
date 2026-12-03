@@ -39,3 +39,9 @@ Autoriser est une action positive verte, révoquer un droit réversible est oran
 La finalité est portée par `DataAction.variant` et `Button.variant`, pas par le libellé traduit.
 Les jetons et le thème clair/sombre restent dans le Design System BO.
 Voir `symsvel-bo/docs/dev/bo-components.md`. Tests CI et CT XT nécessaires.
+
+## Libellés traduits des modules / Translated module labels
+
+FR : un libellé par défaut déclaré comme clé bo.<module>.permissions.<clé> est résolu via le catalogue natif de traduction (fallback EN). L’affichage, la recherche et le tri utilisent ce libellé traduit ; la modification personnelle reste un texte littéral, sans changement du code de permission ni de l’API. Restaurer le défaut rétablit la traduction dynamique.
+
+EN: a default label declared as a bo.<module>.permissions.<key> key is resolved through the native translation catalogue (English fallback). Display, search and sorting use the localized label; administrator overrides remain literal text, without changing permission codes or the API. Reset restores dynamic translation.
