@@ -15,7 +15,7 @@
   import { boApi } from '../../../../api/session';
   import { uiLanguage } from '../../../../api/locales';
   import {
-    aclCopy, filteredAclPermissions,
+    aclCopy, filteredAclPermissions, permissionLabel,
     type BoAclPermission, type BoAclCatalogResponse, type BoRole, type BoRolesResponse,
     type RoleGrantResponse
   } from '../../presentation';
@@ -47,14 +47,16 @@
   const t = $derived(aclCopy(language));
   const canEdit = $derived(canManage && editableRole && role !== '');
   const dirty = $derived([...chosen].sort().join(',') !== [...saved].sort().join(','));
-  const filtered = $derived(filteredAclPermissions(catalogue, search).sort((a, b) => {
+  const filtered = $derived(filteredAclPermissions(catalogue, search, language).sort((a, b) => {
     const key = sortKey === 'label' || sortKey === 'code' ? sortKey : 'resource';
-    return a[key].localeCompare(b[key], language, { sensitivity: 'base' }) *
+    const left = key === 'label' ? permissionLabel(language, a) : a[key];
+    const right = key === 'label' ? permissionLabel(language, b) : b[key];
+    return left.localeCompare(right, language, { sensitivity: 'base' }) *
       (sortOrder === 'asc' ? 1 : -1);
   }));
   const visible = $derived(filtered.slice((page - 1) * limit, page * limit));
   const columns = $derived<DataColumn<BoAclPermission>[]>([
-    { key: 'label', label: t.label, sortable: true },
+    { key: 'label', label: t.label, sortable: true, format: (_, item) => permissionLabel(language, item) },
     { key: 'code', label: t.code, sortable: true },
     { key: 'resource', label: t.resource, sortable: true },
     { key: 'technical', label: t.type, format: (v) => v ? t.technical : t.functional },
@@ -166,7 +168,7 @@
   function openLabel(item: BoAclPermission): void {
     if (!canManage) return;
     labelEditing = item;
-    labelDraft = item.label;
+    labelDraft = permissionLabel(language, item);
     labelError = '';
   }
 

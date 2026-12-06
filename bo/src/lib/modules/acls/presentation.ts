@@ -15,9 +15,16 @@ export type RoleGrantResponse = {
 export type BoRole = { id: number; code: string; label: string; native: boolean };
 export type BoRolesResponse = { data: BoRole[] };
 
-export function filteredAclPermissions(permissions: BoAclPermission[], search: string): BoAclPermission[] {
+/** Translate only a module-owned default key, never an administrator's override. */
+export function permissionLabel(language: string | null, permission: BoAclPermission): string {
+  const key = permission.default_label;
+  if (permission.label !== key || !/^bo\.[a-z][a-z0-9_-]*\.permissions\.[a-zA-Z0-9_-]+$/.test(key)) return permission.label;
+  return generatedTranslation(language, key) ?? permission.label;
+}
+
+export function filteredAclPermissions(permissions: BoAclPermission[], search: string, language: string | null = null): BoAclPermission[] {
   const query = search.trim().toLocaleLowerCase();
-  return permissions.filter((item) => `${item.label} ${item.code} ${item.resource}`
+  return permissions.filter((item) => `${permissionLabel(language, item)} ${item.code} ${item.resource}`
     .toLocaleLowerCase().includes(query));
 }
 
@@ -67,7 +74,7 @@ const copy = {
 };
 export type AclCopy = typeof copy.fr;
 export function aclCopy(language: string | null): AclCopy {
-  const base = language?.toLowerCase().split('-')[0] === 'en' ? copy.en : copy.fr;
+  const base = language?.trim().toLowerCase().replace(/_/g, '-').split('-')[0] === 'fr' ? copy.fr : copy.en;
   return Object.fromEntries(Object.entries(base).map(([key, value]) => [
     key, generatedTranslation(language, 'bo.acls.' + key) ?? value
   ])) as AclCopy;
