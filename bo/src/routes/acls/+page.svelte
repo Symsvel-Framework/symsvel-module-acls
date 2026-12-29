@@ -197,15 +197,15 @@
 </script>
 
 <svelte:head><title>{t.title} | {$brandName} BO</title></svelte:head>
-<div class="acls-page">
-  <header class="page-heading">
+<div class="acls-page bo-stack bo-u-gap-5">
+  <header class="page-heading bo-cluster bo-u-between bo-u-gap-3">
     <div><h1>{t.heading}</h1><p>{t.intro}</p></div>
     <Button type="button" variant="secondary" onclick={load} disabled={loading}>{t.refresh}</Button>
   </header>
   {#if error}<Alert kind="error">{error}</Alert>{/if}
   {#if notice}<Alert kind="success">{notice}</Alert>{/if}
-  <section class="panel">
-    <div class="role-selection">
+  <section class="panel bo-panel">
+    <div class="role-selection bo-cluster bo-u-mb-4">
       <span class="role-selection-label">{t.role}</span>
       <div class="role-dropdown">
         <Dropdown value={role}
@@ -236,7 +236,7 @@
       }}
     />
 
-    <div class="actions">
+    <div class="actions bo-cluster bo-u-gap-3">
       <Button type="button" variant="secondary" onclick={() => chosen = [...saved]}
         disabled={!canEdit || !dirty || saving}>{t.cancel}</Button>
       <Button type="button" variant="success" onclick={save} disabled={!canEdit || !dirty || saving || selectionLoading}>
@@ -250,10 +250,10 @@
       <p>{t.labelHint}</p>
       <p><code>{labelEditing.code}</code></p>
       {#if labelError}<Alert kind="error">{labelError}</Alert>{/if}
-      <form class="label-form" onsubmit={(event) => { event.preventDefault(); void sendLabel(labelDraft); }}>
+      <form class="label-form bo-stack bo-u-gap-3" onsubmit={(event) => { event.preventDefault(); void sendLabel(labelDraft); }}>
         <label for="acl-label">{t.label}</label>
         <input id="acl-label" bind:value={labelDraft} maxlength="150" required />
-        <div class="label-actions">
+        <div class="label-actions bo-cluster bo-u-gap-3 bo-u-mt-4">
           <Button type="button" variant="secondary" onclick={() => void sendLabel(null)}
             disabled={labelBusy || labelEditing.label === labelEditing.default_label}>{t.resetLabel}</Button>
           <Button type="submit" variant="success" disabled={labelBusy}>{labelBusy ? t.saving : t.save}</Button>
@@ -264,18 +264,15 @@
 </div>
 
 <style>
-  .acls-page { max-width: 1200px; margin: auto; display: grid; gap: 20px; }
-  .page-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-  h1 { margin: 0; } p { color: var(--bo-muted); }
-  .panel { padding: 24px; background: var(--bo-surface); color: var(--bo-text); border: 1px solid var(--bo-border); border-radius: 14px; min-width: 0; }
-  .role-selection { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-  .role-selection-label { font-weight: 700; }
+  .acls-page { max-width: 1200px; margin: auto; }
+  h1 { margin: 0; }
+  p { color: var(--bo-muted); }
+  .role-selection-label { font-weight: var(--bo-font-weight-bold); }
   .role-dropdown { flex: 0 1 320px; min-width: min(100%, 260px); }
-  .hint { font-size: .85rem; }
-  .actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 20px; }
-  .label-form { display: grid; gap: 10px; }
-  .label-form label { font-weight: 700; }
-  .label-form input { padding: 11px; font: inherit; border: 1px solid var(--bo-border); border-radius: 8px; background: var(--bo-input); color: var(--bo-text); min-width: 0; }
-  .label-form input:focus-visible { outline: 2px solid var(--bo-focus); outline-offset: 2px; }
-  .label-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .hint { font-size: var(--bo-font-size-compact); }
+  .actions { justify-content: flex-end; padding-top: var(--bo-space-5); }
+  .label-form label { font-weight: var(--bo-font-weight-bold); }
+  .label-form input { padding: var(--bo-space-3); border: 1px solid var(--bo-border); border-radius: var(--bo-radius-control); font: inherit; background: var(--bo-input); color: var(--bo-text); min-width: 0; min-height: var(--bo-control-height); box-sizing: border-box; }
+  .label-form input:focus-visible { outline: var(--bo-focus-width) solid var(--bo-focus); outline-offset: var(--bo-focus-offset); }
+  .label-actions { justify-content: flex-end; }
 </style>
