@@ -197,9 +197,9 @@
 </script>
 
 <svelte:head><title>{t.title} | {$brandName} BO</title></svelte:head>
-<div class="acls-page bo-stack bo-u-gap-5">
+<div class="acls-page bo-page bo-stack bo-u-gap-5">
   <header class="page-heading bo-cluster bo-u-between bo-u-gap-3">
-    <div><h1>{t.heading}</h1><p>{t.intro}</p></div>
+    <div class="bo-page-heading"><h1 class="bo-page-title">{t.heading}</h1><p class="bo-page-description">{t.intro}</p></div>
     <Button type="button" variant="secondary" onclick={load} disabled={loading}>{t.refresh}</Button>
   </header>
   {#if error}<Alert kind="error">{error}</Alert>{/if}
@@ -264,12 +264,9 @@
 </div>
 
 <style>
-  .acls-page { max-width: 1200px; margin: auto; }
-  h1 { margin: 0; }
-  p { color: var(--bo-muted); }
   .role-selection-label { font-weight: var(--bo-font-weight-bold); }
   .role-dropdown { flex: 0 1 320px; min-width: min(100%, 260px); }
-  .hint { font-size: var(--bo-font-size-compact); }
+  .hint { color: var(--bo-muted); font-size: var(--bo-font-size-compact); }
   .actions { justify-content: flex-end; padding-top: var(--bo-space-5); }
   .label-actions { justify-content: flex-end; }
 </style>
