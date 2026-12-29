@@ -182,3 +182,9 @@ The unsupported-locale regression assertions now expect English rather than the 
 FR : L'écran ACLs réutilise le panneau, l'en-tête, les groupes d'actions et les espacements natifs ; le champ de libellé adopte les jetons de saisie. La CI d'assemblage utilise désormais le BO dev, comme indiqué par son nom de job. Aucun changement d'API, d'autorisations ni de libellés. Utiliser le BO natif mis à jour avant la synchronisation du module (`symsvel update bo`, puis `symsvel update`). CT visuel clair/sombre et responsive requis.
 
 EN: The ACL screen reuses native panels, headings, action groups and spacing; its label input adopts form tokens. Assembly CI now uses BO dev as indicated by its job name. No API, permission or UI text changes. Update the native BO before synchronizing the module (`symsvel update bo`, then `symsvel update`). Light/dark and responsive visual crash tests are required.
+
+## Design System BO — formulaires / forms (29/12/2026)
+
+FR : L’édition du libellé ACL adopte `bo-form`, `bo-label` et `bo-control`. Les contrôles d’accès ne changent pas. Les styles génériques sont fournis par le BO `dev`. API, validation métier et traductions FR/EN inchangées.
+
+EN: ACL label editing adopts `bo-form`, `bo-label` and `bo-control`. Access controls are unchanged. The generic styles are supplied by the BO `dev` host. APIs, business validation and FR/EN dictionaries are unchanged.

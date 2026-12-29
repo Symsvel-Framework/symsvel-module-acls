@@ -250,9 +250,9 @@
       <p>{t.labelHint}</p>
       <p><code>{labelEditing.code}</code></p>
       {#if labelError}<Alert kind="error">{labelError}</Alert>{/if}
-      <form class="label-form bo-stack bo-u-gap-3" onsubmit={(event) => { event.preventDefault(); void sendLabel(labelDraft); }}>
-        <label for="acl-label">{t.label}</label>
-        <input id="acl-label" bind:value={labelDraft} maxlength="150" required />
+      <form class="label-form bo-form bo-u-gap-3" onsubmit={(event) => { event.preventDefault(); void sendLabel(labelDraft); }}>
+        <label class="bo-label" for="acl-label">{t.label}</label>
+        <input class="bo-control" id="acl-label" bind:value={labelDraft} maxlength="150" required />
         <div class="label-actions bo-cluster bo-u-gap-3 bo-u-mt-4">
           <Button type="button" variant="secondary" onclick={() => void sendLabel(null)}
             disabled={labelBusy || labelEditing.label === labelEditing.default_label}>{t.resetLabel}</Button>
@@ -271,8 +271,5 @@
   .role-dropdown { flex: 0 1 320px; min-width: min(100%, 260px); }
   .hint { font-size: var(--bo-font-size-compact); }
   .actions { justify-content: flex-end; padding-top: var(--bo-space-5); }
-  .label-form label { font-weight: var(--bo-font-weight-bold); }
-  .label-form input { padding: var(--bo-space-3); border: 1px solid var(--bo-border); border-radius: var(--bo-radius-control); font: inherit; background: var(--bo-input); color: var(--bo-text); min-width: 0; min-height: var(--bo-control-height); box-sizing: border-box; }
-  .label-form input:focus-visible { outline: var(--bo-focus-width) solid var(--bo-focus); outline-offset: var(--bo-focus-offset); }
   .label-actions { justify-content: flex-end; }
 </style>
