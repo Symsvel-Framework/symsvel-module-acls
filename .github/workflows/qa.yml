@@ -40,7 +40,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Symsvel-Framework/symsvel-bo
-          ref: main
+          ref: dev
           path: assembled-bo
           token: ${{ github.token }}
       - uses: actions/setup-node@v4
@@ -53,6 +53,7 @@ jobs:
           mkdir -p assembled-bo/src/lib/modules/acls/routes/acls
           mkdir -p assembled-bo/src/routes/acls
           cp bo/src/lib/modules/acls/*.ts assembled-bo/src/lib/modules/acls/
+          cp bo/tests/design-system.test.ts assembled-bo/src/lib/modules/acls/design-system.test.ts
           cp bo/src/routes/acls/+page.svelte assembled-bo/src/lib/modules/acls/routes/acls/+page.svelte
           cat > assembled-bo/src/routes/acls/+page.svelte <<'ROUTE'
           <script lang="ts">

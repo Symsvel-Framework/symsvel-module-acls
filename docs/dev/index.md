@@ -176,3 +176,9 @@ Les écrans du module lisent le nom public via `getProjectBrand()` du BO et affi
 
 Native French and English copy follows the requested normalized language, with English for unsupported locales. Module-owned dictionary keys and generated project overrides keep their existing priority. No account preference, API error code, permission or database value changes. Local CT is required.
 The unsupported-locale regression assertions now expect English rather than the historical French fallback.
+
+## Design System BO (2026-12-29)
+
+FR : L'écran ACLs réutilise le panneau, l'en-tête, les groupes d'actions et les espacements natifs ; le champ de libellé adopte les jetons de saisie. La CI d'assemblage utilise désormais le BO dev, comme indiqué par son nom de job. Aucun changement d'API, d'autorisations ni de libellés. Utiliser le BO natif mis à jour avant la synchronisation du module (`symsvel update bo`, puis `symsvel update`). CT visuel clair/sombre et responsive requis.
+
+EN: The ACL screen reuses native panels, headings, action groups and spacing; its label input adopts form tokens. Assembly CI now uses BO dev as indicated by its job name. No API, permission or UI text changes. Update the native BO before synchronizing the module (`symsvel update bo`, then `symsvel update`). Light/dark and responsive visual crash tests are required.
